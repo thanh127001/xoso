@@ -1,0 +1,17 @@
+[
+  {
+    "id": "north",
+    "name": "Miền Bắc",
+    "sort": 1
+  },
+  {
+    "id": "central",
+    "name": "Miền Trung",
+    "sort": 2
+  },
+  {
+    "id": "south",
+    "name": "Miền Nam",
+    "sort": 3
+  }
+]
