@@ -73,3 +73,9 @@ body {
   background-color: var(--bs-body-bg);
   border-top: 1px solid var(--bs-border-color);
 }
+
+.station-options-scroll {
+  max-height: 240px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
