@@ -24,37 +24,42 @@
 <link href="css/custom.css" rel="stylesheet">
 </head>
 <body class="min-vh-100 d-flex flex-column bg-body-tertiary">
-<header class="sticky-top">
-<nav class="navbar navbar-light bg-body site-navbar">
-<div class="container">
+<header class="sticky-top"><nav class="navbar navbar-expand-lg navbar-light bg-body site-navbar"><div class="container">
 <a class="navbar-brand fw-semibold d-flex align-items-center gap-2" href="index.html"><i class="bi bi-ticket-perforated-fill" aria-hidden="true"></i><span>App Xổ Số</span></a>
-<button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#mainOffcanvas" aria-controls="mainOffcanvas" aria-label="Mở menu điều hướng"><span class="navbar-toggler-icon"></span></button>
-<div class="offcanvas offcanvas-end bg-body text-body site-offcanvas" tabindex="-1" id="mainOffcanvas" aria-labelledby="mainOffcanvasLabel">
-<div class="offcanvas-header">
-<h2 class="offcanvas-title fs-5" id="mainOffcanvasLabel">Menu điều hướng</h2>
-<button type="button" class="btn-close " data-bs-dismiss="offcanvas" aria-label="Đóng"></button>
-</div>
-<div class="offcanvas-body">
-<ul class="navbar-nav gap-2">
-<li class="nav-item"><a class="nav-link active" aria-current="page" href="#"><i class="bi bi-house-door me-2" aria-hidden="true"></i>Trang chủ</a></li>
-<li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-map me-2" aria-hidden="true"></i>Xổ số Miền Bắc</a></li>
-<li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-geo-alt me-2" aria-hidden="true"></i>Xổ số Miền Trung</a></li>
-<li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-globe-asia-australia me-2" aria-hidden="true"></i>Xổ số Miền Nam</a></li>
-<li><hr class="border-secondary"></li>
-<li class="nav-item dropdown">
-<a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-info-circle me-2" aria-hidden="true"></i>Thông tin</a>
-<ul class="dropdown-menu">
-<li><a class="dropdown-item" href="about.html"><i class="bi bi-building me-2" aria-hidden="true"></i>Giới thiệu</a></li>
+<div class="d-none d-lg-flex align-items-center flex-grow-1">
+<ul class="navbar-nav me-auto">
+<li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html"><i class="bi bi-house-door me-1" aria-hidden="true"></i>Trang chủ</a></li>
+<li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-map me-1" aria-hidden="true"></i>Xổ số Miền Bắc</a></li>
+<li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>Xổ số Miền Trung</a></li>
+<li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-globe-asia-australia me-1" aria-hidden="true"></i>Xổ số Miền Nam</a></li>
+</ul>
+<ul class="navbar-nav ms-auto"><li class="nav-item dropdown">
+<a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>Thông tin</a>
+<ul class="dropdown-menu dropdown-menu-end">
+<li><a class="dropdown-item"  href="about.html"><i class="bi bi-building me-2" aria-hidden="true"></i>Giới thiệu</a></li>
 <li><a class="dropdown-item" href="#"><i class="bi bi-envelope me-2" aria-hidden="true"></i>Liên hệ</a></li>
 <li><a class="dropdown-item" href="#"><i class="bi bi-shield-lock me-2" aria-hidden="true"></i>Chính sách bảo mật</a></li>
 <li><a class="dropdown-item" href="#"><i class="bi bi-file-earmark-text me-2" aria-hidden="true"></i>Điều khoản dịch vụ</a></li>
-</ul>
-</li>
-</ul>
+</ul></li></ul>
 </div>
-</div>
-</div>
-</nav></header>
+<button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mainOffcanvas" aria-controls="mainOffcanvas" aria-label="Mở menu điều hướng"><span class="navbar-toggler-icon"></span></button>
+<div class="offcanvas offcanvas-end bg-body text-body site-offcanvas d-lg-none" tabindex="-1" id="mainOffcanvas" aria-labelledby="mainOffcanvasLabel">
+<div class="offcanvas-header"><h2 class="offcanvas-title fs-5" id="mainOffcanvasLabel">Menu điều hướng</h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Đóng"></button></div>
+<div class="offcanvas-body"><ul class="navbar-nav gap-2">
+<li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html"><i class="bi bi-house-door me-2" aria-hidden="true"></i>Trang chủ</a></li>
+<li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-map me-2" aria-hidden="true"></i>Xổ số Miền Bắc</a></li>
+<li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-geo-alt me-2" aria-hidden="true"></i>Xổ số Miền Trung</a></li>
+<li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-globe-asia-australia me-2" aria-hidden="true"></i>Xổ số Miền Nam</a></li>
+<li><hr></li>
+<li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-info-circle me-2" aria-hidden="true"></i>Thông tin</a>
+<ul class="dropdown-menu">
+<li><a class="dropdown-item"  href="about.html"><i class="bi bi-building me-2" aria-hidden="true"></i>Giới thiệu</a></li>
+<li><a class="dropdown-item" href="#"><i class="bi bi-envelope me-2" aria-hidden="true"></i>Liên hệ</a></li>
+<li><a class="dropdown-item" href="#"><i class="bi bi-shield-lock me-2" aria-hidden="true"></i>Chính sách bảo mật</a></li>
+<li><a class="dropdown-item" href="#"><i class="bi bi-file-earmark-text me-2" aria-hidden="true"></i>Điều khoản dịch vụ</a></li>
+</ul></li>
+</ul></div></div>
+</div></nav></header>
 <main class="flex-grow-1 py-4"><div class="container"><div class="row g-4">
 <section class="col-12 col-lg-9" aria-labelledby="resultsHeading">
 <div class="card shadow-sm mb-4"><div class="card-header bg-white py-3"><h1 class="h5 mb-0"><i class="bi bi-funnel me-2" aria-hidden="true"></i>Tra cứu kết quả xổ số</h1></div><div class="card-body"><form><div class="row g-3 align-items-end">
