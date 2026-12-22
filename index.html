@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tra cứu kết quả xổ số các miền với dữ liệu minh họa.">
+  <title>App Xổ Số - Tra cứu kết quả xổ số</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+</head>
+<body class="min-vh-100 d-flex flex-column bg-body-tertiary">
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container">
+        <a class="navbar-brand fw-semibold d-flex align-items-center gap-2" href="#">
+          <i class="bi bi-ticket-perforated-fill" aria-hidden="true"></i>
+          <span>App Xổ Số</span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+          aria-controls="mainNavbar" aria-expanded="false" aria-label="Mở menu điều hướng">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">Trang chủ</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Xổ số Miền Bắc</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Xổ số Miền Trung</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Xổ số Miền Nam</a></li>
+          </ul>
+
+          <ul class="navbar-nav ms-lg-auto">
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Thông tin
+              </a>
+              <ul class="dropdown-menu dropdown-menu-lg-end">
+                <li><a class="dropdown-item" href="#">Giới thiệu</a></li>
+                <li><a class="dropdown-item" href="#">Liên hệ</a></li>
+                <li><a class="dropdown-item" href="#">Chính sách bảo mật</a></li>
+                <li><a class="dropdown-item" href="#">Điều khoản dịch vụ</a></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-grow-1 py-4">
+    <div class="container">
+      <div class="row g-4">
+        <section class="col-12 col-lg-9" aria-labelledby="resultsHeading">
+          <div class="card shadow-sm mb-4">
+            <div class="card-header bg-white py-3">
+              <h1 class="h5 mb-0"><i class="bi bi-funnel me-2" aria-hidden="true"></i>Tra cứu kết quả xổ số</h1>
+            </div>
+            <div class="card-body">
+              <form>
+                <div class="row g-3 align-items-end">
+                  <div class="col-12 col-md-5">
+                    <label for="stationFilter" class="form-label">Lọc theo đài</label>
+                    <select class="form-select" id="stationFilter" name="station">
+                      <option value="">Tất cả các đài</option>
+                      <optgroup label="Miền Bắc">
+                        <option>Hà Nội</option>
+                      </optgroup>
+                      <optgroup label="Miền Trung">
+                        <option>Đà Nẵng</option>
+                        <option>Khánh Hòa</option>
+                      </optgroup>
+                      <optgroup label="Miền Nam">
+                        <option>TP. Hồ Chí Minh</option>
+                        <option>Đồng Nai</option>
+                        <option>Cần Thơ</option>
+                      </optgroup>
+                    </select>
+                  </div>
+                  <div class="col-12 col-md-4">
+                    <label for="dateFilter" class="form-label">Lọc theo ngày</label>
+                    <input class="form-control" type="date" id="dateFilter" name="date" value="2026-12-22">
+                  </div>
+                  <div class="col-12 col-md-3 d-grid">
+                    <button class="btn btn-primary" type="button">
+                      <i class="bi bi-search me-1" aria-hidden="true"></i>Tra cứu
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div>
+              <h2 class="h5 mb-1" id="resultsHeading">Kết quả xổ số</h2>
+              <p class="text-body-secondary small mb-0">Dữ liệu minh họa · Ngày 22/12/2026</p>
+            </div>
+            <span class="badge text-bg-secondary">Mockup</span>
+          </div>
+
+          <div class="card shadow-sm mb-4">
+            <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-3">
+              <h3 class="h6 mb-0">Miền Nam - TP. Hồ Chí Minh</h3>
+              <span class="small text-body-secondary">Thứ Ba, 22/12/2026</span>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-bordered table-striped text-center align-middle mb-0">
+                <tbody>
+                  <tr>
+                    <th scope="row" class="table-light text-nowrap">Giải tám</th>
+                    <td class="fw-semibold">42</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="table-light text-nowrap">Giải bảy</th>
+                    <td class="fw-semibold">381</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="table-light text-nowrap">Giải sáu</th>
+                    <td class="fw-semibold">2941 - 5082 - 7630</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="table-light text-nowrap">Giải năm</th>
+                    <td class="fw-semibold">1946</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="table-light text-nowrap">Giải tư</th>
+                    <td class="fw-semibold">02731 - 18462 - 39508 - 41027 - 52619 - 63840 - 75193</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="table-light text-nowrap">Giải ba</th>
+                    <td class="fw-semibold">28471 - 93620</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="table-light text-nowrap">Giải nhì</th>
+                    <td class="fw-semibold">51736</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="table-light text-nowrap">Giải nhất</th>
+                    <td class="fw-semibold">80214</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="table-warning text-nowrap">Đặc biệt</th>
+                    <td class="fw-bold fs-4 text-danger">638291</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card shadow-sm">
+            <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-3">
+              <h3 class="h6 mb-0">Miền Trung - Đà Nẵng</h3>
+              <span class="small text-body-secondary">Thứ Ba, 22/12/2026</span>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-bordered table-striped text-center align-middle mb-0">
+                <tbody>
+                  <tr><th scope="row" class="table-light text-nowrap">Giải tám</th><td class="fw-semibold">76</td></tr>
+                  <tr><th scope="row" class="table-light text-nowrap">Giải bảy</th><td class="fw-semibold">512</td></tr>
+                  <tr><th scope="row" class="table-light text-nowrap">Giải sáu</th><td class="fw-semibold">1038 - 4271 - 8950</td></tr>
+                  <tr><th scope="row" class="table-light text-nowrap">Giải năm</th><td class="fw-semibold">6319</td></tr>
+                  <tr><th scope="row" class="table-light text-nowrap">Giải tư</th><td class="fw-semibold">02841 - 17360 - 29418 - 40572 - 61839 - 72014 - 85326</td></tr>
+                  <tr><th scope="row" class="table-light text-nowrap">Giải ba</th><td class="fw-semibold">31682 - 74019</td></tr>
+                  <tr><th scope="row" class="table-light text-nowrap">Giải nhì</th><td class="fw-semibold">58203</td></tr>
+                  <tr><th scope="row" class="table-light text-nowrap">Giải nhất</th><td class="fw-semibold">94721</td></tr>
+                  <tr><th scope="row" class="table-warning text-nowrap">Đặc biệt</th><td class="fw-bold fs-4 text-danger">271846</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <aside class="col-12 col-lg-3" aria-label="Danh sách đài xổ số">
+          <div class="card shadow-sm mb-4">
+            <div class="card-header bg-white py-3">
+              <h2 class="h6 mb-0"><i class="bi bi-calendar-check me-2 text-primary" aria-hidden="true"></i>Xổ số hôm nay</h2>
+            </div>
+            <div class="list-group list-group-flush">
+              <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">TP. Hồ Chí Minh <i class="bi bi-chevron-right small text-body-secondary" aria-hidden="true"></i></a>
+              <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">Đồng Nai <i class="bi bi-chevron-right small text-body-secondary" aria-hidden="true"></i></a>
+              <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">Cần Thơ <i class="bi bi-chevron-right small text-body-secondary" aria-hidden="true"></i></a>
+              <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">Đà Nẵng <i class="bi bi-chevron-right small text-body-secondary" aria-hidden="true"></i></a>
+            </div>
+          </div>
+
+          <div class="card shadow-sm">
+            <div class="card-header bg-white py-3">
+              <h2 class="h6 mb-0"><i class="bi bi-calendar-minus me-2 text-primary" aria-hidden="true"></i>Xổ số hôm qua</h2>
+            </div>
+            <div class="list-group list-group-flush">
+              <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">Tây Ninh <i class="bi bi-chevron-right small text-body-secondary" aria-hidden="true"></i></a>
+              <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">An Giang <i class="bi bi-chevron-right small text-body-secondary" aria-hidden="true"></i></a>
+              <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">Bình Thuận <i class="bi bi-chevron-right small text-body-secondary" aria-hidden="true"></i></a>
+              <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">Khánh Hòa <i class="bi bi-chevron-right small text-body-secondary" aria-hidden="true"></i></a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-dark text-white py-3 mt-auto">
+    <div class="container text-center">
+      <p class="small mb-0">&copy; 2026 App Xổ Số. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
