@@ -1,0 +1,417 @@
+[
+  {
+    "id": "MB-HN",
+    "regionId": "north",
+    "name": "Hà Nội",
+    "nameNoAccent": "Ha Noi",
+    "sort": 1,
+    "drawWeekdays": [
+      1,
+      4
+    ]
+  },
+  {
+    "id": "MB-QN",
+    "regionId": "north",
+    "name": "Quảng Ninh",
+    "nameNoAccent": "Quang Ninh",
+    "sort": 2,
+    "drawWeekdays": [
+      2
+    ]
+  },
+  {
+    "id": "MB-BN",
+    "regionId": "north",
+    "name": "Bắc Ninh",
+    "nameNoAccent": "Bac Ninh",
+    "sort": 3,
+    "drawWeekdays": [
+      3
+    ]
+  },
+  {
+    "id": "MB-HP",
+    "regionId": "north",
+    "name": "Hải Phòng",
+    "nameNoAccent": "Hai Phong",
+    "sort": 4,
+    "drawWeekdays": [
+      5
+    ]
+  },
+  {
+    "id": "MB-ND",
+    "regionId": "north",
+    "name": "Nam Định",
+    "nameNoAccent": "Nam Dinh",
+    "sort": 5,
+    "drawWeekdays": [
+      6
+    ]
+  },
+  {
+    "id": "MB-TB",
+    "regionId": "north",
+    "name": "Thái Bình",
+    "nameNoAccent": "Thai Binh",
+    "sort": 6,
+    "drawWeekdays": [
+      0
+    ]
+  },
+  {
+    "id": "MT-BDI",
+    "regionId": "central",
+    "name": "Bình Định",
+    "nameNoAccent": "Binh Dinh",
+    "sort": 7,
+    "drawWeekdays": [
+      4
+    ]
+  },
+  {
+    "id": "MT-DNG",
+    "regionId": "central",
+    "name": "Đà Nẵng",
+    "nameNoAccent": "Da Nang",
+    "sort": 8,
+    "drawWeekdays": [
+      3,
+      6
+    ]
+  },
+  {
+    "id": "MT-DLK",
+    "regionId": "central",
+    "name": "Đắk Lắk",
+    "nameNoAccent": "Dak Lak",
+    "sort": 9,
+    "drawWeekdays": [
+      2
+    ]
+  },
+  {
+    "id": "MT-DNO",
+    "regionId": "central",
+    "name": "Đắk Nông",
+    "nameNoAccent": "Dak Nong",
+    "sort": 10,
+    "drawWeekdays": [
+      6
+    ]
+  },
+  {
+    "id": "MT-GL",
+    "regionId": "central",
+    "name": "Gia Lai",
+    "nameNoAccent": "Gia Lai",
+    "sort": 11,
+    "drawWeekdays": [
+      5
+    ]
+  },
+  {
+    "id": "MT-HUE",
+    "regionId": "central",
+    "name": "Huế",
+    "nameNoAccent": "Hue",
+    "sort": 12,
+    "drawWeekdays": [
+      1,
+      0
+    ]
+  },
+  {
+    "id": "MT-KH",
+    "regionId": "central",
+    "name": "Khánh Hòa",
+    "nameNoAccent": "Khanh Hoa",
+    "sort": 13,
+    "drawWeekdays": [
+      3,
+      0
+    ]
+  },
+  {
+    "id": "MT-KT",
+    "regionId": "central",
+    "name": "Kon Tum",
+    "nameNoAccent": "Kon Tum",
+    "sort": 14,
+    "drawWeekdays": [
+      0
+    ]
+  },
+  {
+    "id": "MT-NT",
+    "regionId": "central",
+    "name": "Ninh Thuận",
+    "nameNoAccent": "Ninh Thuan",
+    "sort": 15,
+    "drawWeekdays": [
+      5
+    ]
+  },
+  {
+    "id": "MT-PY",
+    "regionId": "central",
+    "name": "Phú Yên",
+    "nameNoAccent": "Phu Yen",
+    "sort": 16,
+    "drawWeekdays": [
+      1
+    ]
+  },
+  {
+    "id": "MT-QB",
+    "regionId": "central",
+    "name": "Quảng Bình",
+    "nameNoAccent": "Quang Binh",
+    "sort": 17,
+    "drawWeekdays": [
+      4
+    ]
+  },
+  {
+    "id": "MT-QN",
+    "regionId": "central",
+    "name": "Quảng Nam",
+    "nameNoAccent": "Quang Nam",
+    "sort": 18,
+    "drawWeekdays": [
+      2
+    ]
+  },
+  {
+    "id": "MT-QNG",
+    "regionId": "central",
+    "name": "Quảng Ngãi",
+    "nameNoAccent": "Quang Ngai",
+    "sort": 19,
+    "drawWeekdays": [
+      6
+    ]
+  },
+  {
+    "id": "MT-QT",
+    "regionId": "central",
+    "name": "Quảng Trị",
+    "nameNoAccent": "Quang Tri",
+    "sort": 20,
+    "drawWeekdays": [
+      4
+    ]
+  },
+  {
+    "id": "MN-AG",
+    "regionId": "south",
+    "name": "An Giang",
+    "nameNoAccent": "An Giang",
+    "sort": 21,
+    "drawWeekdays": [
+      4
+    ]
+  },
+  {
+    "id": "MN-BL",
+    "regionId": "south",
+    "name": "Bạc Liêu",
+    "nameNoAccent": "Bac Lieu",
+    "sort": 22,
+    "drawWeekdays": [
+      2
+    ]
+  },
+  {
+    "id": "MN-BT",
+    "regionId": "south",
+    "name": "Bến Tre",
+    "nameNoAccent": "Ben Tre",
+    "sort": 23,
+    "drawWeekdays": [
+      2
+    ]
+  },
+  {
+    "id": "MN-BD",
+    "regionId": "south",
+    "name": "Bình Dương",
+    "nameNoAccent": "Binh Duong",
+    "sort": 24,
+    "drawWeekdays": [
+      5
+    ]
+  },
+  {
+    "id": "MN-BP",
+    "regionId": "south",
+    "name": "Bình Phước",
+    "nameNoAccent": "Binh Phuoc",
+    "sort": 25,
+    "drawWeekdays": [
+      6
+    ]
+  },
+  {
+    "id": "MN-BTH",
+    "regionId": "south",
+    "name": "Bình Thuận",
+    "nameNoAccent": "Binh Thuan",
+    "sort": 26,
+    "drawWeekdays": [
+      4
+    ]
+  },
+  {
+    "id": "MN-CM",
+    "regionId": "south",
+    "name": "Cà Mau",
+    "nameNoAccent": "Ca Mau",
+    "sort": 27,
+    "drawWeekdays": [
+      1
+    ]
+  },
+  {
+    "id": "MN-CT",
+    "regionId": "south",
+    "name": "Cần Thơ",
+    "nameNoAccent": "Can Tho",
+    "sort": 28,
+    "drawWeekdays": [
+      3
+    ]
+  },
+  {
+    "id": "MN-DL",
+    "regionId": "south",
+    "name": "Đà Lạt",
+    "nameNoAccent": "Da Lat",
+    "sort": 29,
+    "drawWeekdays": [
+      0
+    ]
+  },
+  {
+    "id": "MN-DN",
+    "regionId": "south",
+    "name": "Đồng Nai",
+    "nameNoAccent": "Dong Nai",
+    "sort": 30,
+    "drawWeekdays": [
+      3
+    ]
+  },
+  {
+    "id": "MN-DT",
+    "regionId": "south",
+    "name": "Đồng Tháp",
+    "nameNoAccent": "Dong Thap",
+    "sort": 31,
+    "drawWeekdays": [
+      1
+    ]
+  },
+  {
+    "id": "MN-HG",
+    "regionId": "south",
+    "name": "Hậu Giang",
+    "nameNoAccent": "Hau Giang",
+    "sort": 32,
+    "drawWeekdays": [
+      6
+    ]
+  },
+  {
+    "id": "MN-KG",
+    "regionId": "south",
+    "name": "Kiên Giang",
+    "nameNoAccent": "Kien Giang",
+    "sort": 33,
+    "drawWeekdays": [
+      0
+    ]
+  },
+  {
+    "id": "MN-LA",
+    "regionId": "south",
+    "name": "Long An",
+    "nameNoAccent": "Long An",
+    "sort": 34,
+    "drawWeekdays": [
+      6
+    ]
+  },
+  {
+    "id": "MN-ST",
+    "regionId": "south",
+    "name": "Sóc Trăng",
+    "nameNoAccent": "Soc Trang",
+    "sort": 35,
+    "drawWeekdays": [
+      3
+    ]
+  },
+  {
+    "id": "MN-TN",
+    "regionId": "south",
+    "name": "Tây Ninh",
+    "nameNoAccent": "Tay Ninh",
+    "sort": 36,
+    "drawWeekdays": [
+      4
+    ]
+  },
+  {
+    "id": "MN-TG",
+    "regionId": "south",
+    "name": "Tiền Giang",
+    "nameNoAccent": "Tien Giang",
+    "sort": 37,
+    "drawWeekdays": [
+      0
+    ]
+  },
+  {
+    "id": "MN-HCM",
+    "regionId": "south",
+    "name": "TP. Hồ Chí Minh",
+    "nameNoAccent": "TP Ho Chi Minh",
+    "sort": 38,
+    "drawWeekdays": [
+      1,
+      6
+    ]
+  },
+  {
+    "id": "MN-TV",
+    "regionId": "south",
+    "name": "Trà Vinh",
+    "nameNoAccent": "Tra Vinh",
+    "sort": 39,
+    "drawWeekdays": [
+      5
+    ]
+  },
+  {
+    "id": "MN-VL",
+    "regionId": "south",
+    "name": "Vĩnh Long",
+    "nameNoAccent": "Vinh Long",
+    "sort": 40,
+    "drawWeekdays": [
+      5
+    ]
+  },
+  {
+    "id": "MN-VT",
+    "regionId": "south",
+    "name": "Vũng Tàu",
+    "nameNoAccent": "Vung Tau",
+    "sort": 41,
+    "drawWeekdays": [
+      2
+    ]
+  }
+]
