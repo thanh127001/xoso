@@ -212,9 +212,16 @@
         return element;
     }
 
-    function formatDate(value) {
-        const [year, month, day] = value.split("-");
-        return `${day}/${month}/${year}`;
+    function getLocalDateString() {
+        const today = new Date();
+        return `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+    }
+
+    function formatDateLabel(value) {
+        const [year, month, day] = value.split("-").map(Number);
+        const date = new Date(year, month - 1, day);
+        const weekdays = ["Chủ nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
+        return `${weekdays[date.getDay()]}, ngày ${String(day).padStart(2, "0")}/${String(month).padStart(2, "0")}/${year}`;
     }
 
     function populateRegions() {
@@ -327,9 +334,15 @@
             const region = regions.find(item => item.id === station.regionId);
             const card = makeElement("div", "card shadow-sm");
             const header = makeElement("div", "card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-3");
+            const dateLabel = makeElement("div", "d-flex align-items-center flex-wrap gap-2 small text-body-secondary");
+            if (record.date === getLocalDateString()) {
+                dateLabel.append(makeElement("span", "badge text-bg-primary", "Hôm nay"));
+            }
+            dateLabel.append(makeElement("span", "", formatDateLabel(record.date)));
+
             header.append(
                 makeElement("h3", "h6 mb-0", `Kết quả xổ số ${region.name} - ${station.name}`),
-                makeElement("span", "small text-body-secondary", formatDate(record.date))
+                dateLabel
             );
             const responsive = makeElement("div", "table-responsive");
             responsive.append(appendPrizeTable(record, searchNumber));
@@ -342,9 +355,7 @@
         populateRegions();
         renderStationOptions();
 
-        const today = new Date();
-        const localToday = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
-        dateFilter.max = localToday;
+        dateFilter.max = getLocalDateString();
 
         regionFilter.addEventListener("change", () => {
             const selectedStation = stations.find(station => station.id === stationFilter.value);
