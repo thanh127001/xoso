@@ -63,7 +63,7 @@ body {
   color: var(--bs-primary) !important;
 }
 
-.table-lucky-highlight > * > * {
+.table-lucky-highlight {
   --bs-table-color: #7f1010;
   --bs-table-bg: #fce8e8;
   --bs-table-border-color: #f3c5c5;
