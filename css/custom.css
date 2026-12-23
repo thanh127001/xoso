@@ -80,3 +80,12 @@ body {
   overflow-x: hidden;
   overscroll-behavior: contain;
 }
+
+
+/* Highlight ngày có dữ liệu trong lịch tra cứu */
+.flatpickr-calendar { font-family: inherit; }
+.flatpickr-day.has-result { background: #fce8e8; border-color: #f3c5c5; color: #a91f1f; font-weight: 700; }
+.flatpickr-day.has-result:hover { background: #f5caca; border-color: #e9a5a5; color: #7f1010; }
+.flatpickr-day.selected.has-result, .flatpickr-day.selected.has-result:hover { background: var(--bs-primary); border-color: var(--bs-primary); color: #fff; }
+.flatpickr-day.today.has-result { border-color: var(--bs-primary); }
+.flatpickr-day.flatpickr-disabled, .flatpickr-day.flatpickr-disabled:hover { color: #c8c8c8; }
