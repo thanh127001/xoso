@@ -19,7 +19,7 @@
     };
 
     function buildUrl(path, params = {}) {
-        const url = new URL(path, window.location.href);
+        const url = new URL(path, API_CONFIG.baseUrl || window.location.href);
         Object.entries(params).forEach(([key, value]) => {
             if (value !== null && value !== undefined && value !== "") {
                 url.searchParams.set(key, value);
