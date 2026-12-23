@@ -62,12 +62,12 @@
 </div></nav></header>
 <main class="flex-grow-1 py-4"><div class="container"><div class="row g-4">
 <section class="col-12 col-lg-9" aria-labelledby="resultsHeading">
-<div class="card shadow-sm mb-4"><div class="card-header bg-white py-3"><h1 class="h5 mb-0" id="resultsHeading"><i class="bi bi-funnel me-2" aria-hidden="true"></i>Tra cứu kết quả xổ số</h1></div><div class="card-body"><form><div class="row g-3 align-items-end">
+<div class="card shadow-sm mb-4"><div class="card-header bg-white py-3"><h1 class="h5 mb-0" id="resultsHeading"><i class="bi bi-funnel me-2" aria-hidden="true"></i>Tra cứu kết quả xổ số</h1></div><div class="card-body"><form action="index.html" method="get"><div class="row g-3 align-items-end">
 <div class="col-12 col-md-3"><label for="regionFilter" class="form-label">Chọn miền</label><select class="form-select" id="regionFilter" name="region"><option value="">Tất cả các miền</option></select></div>
 <div class="col-12 col-md-3"><label for="stationSearch" class="form-label">Tìm đài</label><div class="dropdown"><button class="btn btn-outline-secondary dropdown-toggle w-100 text-start d-flex justify-content-between align-items-center" type="button" id="stationDropdownButton" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false"><span id="stationDropdownLabel">Tất cả các đài</span></button><div class="dropdown-menu w-100 p-2" aria-labelledby="stationDropdownButton"><div class="mb-2"><input class="form-control" type="search" id="stationSearch" placeholder="Nhập tên đài..." autocomplete="off" aria-label="Tìm đài theo tên"></div><div id="stationOptions" class="d-grid gap-1 station-options-scroll"><button class="dropdown-item rounded" type="button" data-station="">Tất cả các đài</button></div></div></div><input type="hidden" id="stationFilter" name="station" value=""></div>
 <div class="col-12 col-md-2"><label for="dateFilter" class="form-label">Lọc theo ngày</label><input class="form-control" type="date" id="dateFilter" name="date"></div>
 <div class="col-12 col-md-2"><label for="ticketNumber" class="form-label">Số dự thưởng</label><input class="form-control" type="text" id="ticketNumber" name="ticketNumber" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="Nhập số cần dò" ></div>
-<div class="col-12 col-md-2 d-grid"><button class="btn btn-primary" id="applyFilters" type="button"><i class="bi bi-search me-1" aria-hidden="true"></i>Tra cứu</button></div>
+<div class="col-12 col-md-2 d-grid"><button class="btn btn-primary" id="applyFilters" type="submit"><i class="bi bi-search me-1" aria-hidden="true"></i>Tra cứu</button></div>
 </div></form></div></div>
 <div id="resultsSummary" class="small text-body-secondary mb-3" role="status" aria-live="polite"></div><div id="resultsContainer" class="d-grid gap-4"></div>
 </section>
@@ -91,110 +91,13 @@
     const stationDropdownLabel = document.getElementById("stationDropdownLabel");
     const dateFilter = document.getElementById("dateFilter");
     const ticketNumber = document.getElementById("ticketNumber");
-    const applyFiltersButton = document.getElementById("applyFilters");
     const resultsSummary = document.getElementById("resultsSummary");
     const resultsContainer = document.getElementById("resultsContainer");
+    const searchForm = document.querySelector(".card-body form");
 
-    // Dữ liệu demo được khai báo trực tiếp trong source, không tải từ JSON.
-    const regions = [
-        { id: "north", name: "Miền Bắc", sort: 1 },
-        { id: "central", name: "Miền Trung", sort: 2 },
-        { id: "south", name: "Miền Nam", sort: 3 }
-    ];
-
-    const stations = [
-        { id: "ha-noi", regionId: "north", name: "Hà Nội", nameNoAccent: "ha noi", sort: 1 },
-        { id: "hai-phong", regionId: "north", name: "Hải Phòng", nameNoAccent: "hai phong", sort: 2 },
-        { id: "nam-dinh", regionId: "north", name: "Nam Định", nameNoAccent: "nam dinh", sort: 3 },
-        { id: "da-nang", regionId: "central", name: "Đà Nẵng", nameNoAccent: "da nang", sort: 4 },
-        { id: "khanh-hoa", regionId: "central", name: "Khánh Hòa", nameNoAccent: "khanh hoa", sort: 5 },
-        { id: "dak-lak", regionId: "central", name: "Đắk Lắk", nameNoAccent: "dak lak", sort: 6 },
-        { id: "tp-hcm", regionId: "south", name: "TP. Hồ Chí Minh", nameNoAccent: "tp ho chi minh", sort: 7 },
-        { id: "dong-nai", regionId: "south", name: "Đồng Nai", nameNoAccent: "dong nai", sort: 8 },
-        { id: "tay-ninh", regionId: "south", name: "Tây Ninh", nameNoAccent: "tay ninh", sort: 9 },
-        { id: "can-tho", regionId: "south", name: "Cần Thơ", nameNoAccent: "can tho", sort: 10 }
-    ];
-
-    const results = [
-        {
-            id: "demo-001", stationId: "tp-hcm", date: "2026-12-23",
-            prizes: [
-                { label: "ĐB", numbers: ["583921"] },
-                { label: "G1", numbers: ["42816"] },
-                { label: "G2", numbers: ["73105"] },
-                { label: "G3", numbers: ["19472", "80631"] },
-                { label: "G4", numbers: ["5291", "3078", "6410", "9852", "1736", "4029", "8164"] },
-                { label: "G5", numbers: ["6284"] },
-                { label: "G6", numbers: ["315", "802", "467"] },
-                { label: "G7", numbers: ["29", "64", "81", "07"] }
-            ]
-        },
-        {
-            id: "demo-002", stationId: "da-nang", date: "2026-12-23",
-            prizes: [
-                { label: "ĐB", numbers: ["104827"] },
-                { label: "G1", numbers: ["63820"] },
-                { label: "G2", numbers: ["27591"] },
-                { label: "G3", numbers: ["49162", "83017"] },
-                { label: "G4", numbers: ["7261", "0843", "5190", "3628", "9475", "2016", "6839"] },
-                { label: "G5", numbers: ["7512"] },
-                { label: "G6", numbers: ["092", "641", "378"] },
-                { label: "G7", numbers: ["13", "48", "70", "95"] }
-            ]
-        },
-        {
-            id: "demo-003", stationId: "ha-noi", date: "2026-12-22",
-            prizes: [
-                { label: "ĐB", numbers: ["762194"] },
-                { label: "G1", numbers: ["30581"] },
-                { label: "G2", numbers: ["91736"] },
-                { label: "G3", numbers: ["48205", "13679", "65021", "79438", "20864", "57190"] },
-                { label: "G4", numbers: ["3817", "6042", "9251", "1708"] },
-                { label: "G5", numbers: ["4926", "8173", "0359", "2614", "7085", "9430"] },
-                { label: "G6", numbers: ["184", "527", "690"] },
-                { label: "G7", numbers: ["06", "32", "58", "91"] }
-            ]
-        },
-        {
-            id: "demo-004", stationId: "tay-ninh", date: "2026-12-22",
-            prizes: [
-                { label: "ĐB", numbers: ["390572"] },
-                { label: "G1", numbers: ["81426"] },
-                { label: "G2", numbers: ["05731"] },
-                { label: "G3", numbers: ["62490", "18357"] },
-                { label: "G4", numbers: ["2916", "7408", "5362", "0185", "9631", "4270", "8054"] },
-                { label: "G5", numbers: ["1749"] },
-                { label: "G6", numbers: ["206", "583", "917"] },
-                { label: "G7", numbers: ["11", "37", "62", "84"] }
-            ]
-        },
-        {
-            id: "demo-005", stationId: "khanh-hoa", date: "2026-12-21",
-            prizes: [
-                { label: "ĐB", numbers: ["615038"] },
-                { label: "G1", numbers: ["92741"] },
-                { label: "G2", numbers: ["36085"] },
-                { label: "G3", numbers: ["74129", "50863"] },
-                { label: "G4", numbers: ["6392", "1057", "8241", "4706", "2938", "5610", "9174"] },
-                { label: "G5", numbers: ["3820"] },
-                { label: "G6", numbers: ["745", "019", "632"] },
-                { label: "G7", numbers: ["08", "25", "49", "73"] }
-            ]
-        },
-        {
-            id: "demo-006", stationId: "dong-nai", date: "2026-12-21",
-            prizes: [
-                { label: "ĐB", numbers: ["248691"] },
-                { label: "G1", numbers: ["57034"] },
-                { label: "G2", numbers: ["81625"] },
-                { label: "G3", numbers: ["09371", "46280"] },
-                { label: "G4", numbers: ["7140", "2863", "9501", "4372", "6084", "1295", "8736"] },
-                { label: "G5", numbers: ["5318"] },
-                { label: "G6", numbers: ["064", "391", "827"] },
-                { label: "G7", numbers: ["17", "40", "66", "92"] }
-            ]
-        }
-    ];
+    let regions = [];
+    let stations = [];
+    let results = [];
 
     function normalizeText(value) {
         return String(value ?? "")
@@ -226,9 +129,7 @@
 
     function populateRegions() {
         regionFilter.replaceChildren(new Option("Tất cả các miền", ""));
-        regions
-            .slice()
-            .sort((a, b) => a.sort - b.sort)
+        regions.slice().sort((a, b) => a.sort - b.sort)
             .forEach(region => regionFilter.add(new Option(region.name, region.id)));
     }
 
@@ -238,21 +139,22 @@
         const availableStations = stations
             .filter(station =>
                 (!selectedRegion || station.regionId === selectedRegion) &&
-                (!keyword || station.nameNoAccent.toLocaleLowerCase("vi").includes(keyword))
+                (!keyword || normalizeText(station.nameNoAccent).includes(keyword))
             )
             .sort((a, b) => a.sort - b.sort);
 
-        const options = [{ name: "Tất cả các đài", value: "" }, ...availableStations.map(station => ({
-            name: station.name,
-            value: station.id
-        }))];
-
         stationOptions.replaceChildren();
-        options.forEach(option => {
-            const button = makeElement("button", "dropdown-item rounded", option.name);
+        const allButton = makeElement("button", "dropdown-item rounded", "Tất cả các đài");
+        allButton.type = "button";
+        allButton.dataset.station = "";
+        allButton.addEventListener("click", () => selectStation("", "Tất cả các đài"));
+        stationOptions.append(allButton);
+
+        availableStations.forEach(station => {
+            const button = makeElement("button", "dropdown-item rounded", station.name);
             button.type = "button";
-            button.dataset.station = option.value;
-            button.addEventListener("click", () => selectStation(option.value, option.name));
+            button.dataset.station = station.id;
+            button.addEventListener("click", () => selectStation(station.id, station.name));
             stationOptions.append(button);
         });
 
@@ -267,6 +169,28 @@
         stationSearch.value = "";
         renderStationOptions();
         bootstrap.Dropdown.getOrCreateInstance(stationDropdownButton).hide();
+    }
+
+    function applyQueryParameters() {
+        const params = new URLSearchParams(window.location.search);
+        const requestedRegion = params.get("region") || "";
+        const requestedStation = params.get("station") || "";
+        const requestedDate = params.get("date") || "";
+        const requestedNumber = params.get("ticketNumber") || "";
+
+        regionFilter.value = regions.some(region => region.id === requestedRegion) ? requestedRegion : "";
+        const station = stations.find(item => item.id === requestedStation);
+        if (station && (!regionFilter.value || station.regionId === regionFilter.value)) {
+            stationFilter.value = station.id;
+            stationDropdownLabel.textContent = station.name;
+        } else {
+            stationFilter.value = "";
+            stationDropdownLabel.textContent = "Tất cả các đài";
+        }
+
+        dateFilter.value = /^\d{4}-\d{2}-\d{2}$/.test(requestedDate) ? requestedDate : "";
+        ticketNumber.value = requestedNumber.replace(/\D/g, "").slice(0, 6);
+        renderStationOptions();
     }
 
     function appendPrizeTable(record, searchNumber) {
@@ -303,13 +227,16 @@
         const selectedStation = stationFilter.value;
         const selectedDate = dateFilter.value;
         const searchNumber = ticketNumber.value.replace(/\D/g, "");
+
         let filtered = results.filter(record => {
             const station = stations.find(item => item.id === record.stationId);
             if (!station) return false;
             return (!selectedRegion || station.regionId === selectedRegion) &&
                 (!selectedStation || station.id === selectedStation) &&
                 (!selectedDate || record.date === selectedDate) &&
-                (!searchNumber || record.prizes.some(prize => prize.numbers.some(number => number.includes(searchNumber))));
+                (!searchNumber || record.prizes.some(prize =>
+                    prize.numbers.some(number => number.includes(searchNumber))
+                ));
         });
 
         filtered.sort((a, b) => b.date.localeCompare(a.date) || a.stationId.localeCompare(b.stationId));
@@ -327,7 +254,7 @@
 
         resultsSummary.textContent = hasFilters
             ? `Tìm thấy ${totalMatches} kỳ quay phù hợp.`
-            : `Đang hiển thị ${filtered.length} kỳ quay mới nhất trong dữ liệu demo (tối đa 7). Có ${totalMatches} kỳ quay; hãy sử dụng bộ lọc để thu hẹp kết quả.`;
+            : `Đang hiển thị ${filtered.length} kỳ quay mới nhất trong dữ liệu mẫu (tối đa 7). Có ${totalMatches} kỳ quay.`;
 
         filtered.forEach(record => {
             const station = stations.find(item => item.id === record.stationId);
@@ -351,32 +278,53 @@
         });
     }
 
-    function initialize() {
-        populateRegions();
-        renderStationOptions();
-
-        dateFilter.max = getLocalDateString();
-
-        regionFilter.addEventListener("change", () => {
-            const selectedStation = stations.find(station => station.id === stationFilter.value);
-            if (selectedStation && regionFilter.value && selectedStation.regionId !== regionFilter.value) {
-                selectStation("", "Tất cả các đài");
+    async function initialize() {
+        try {
+            const [regionResponse, stationResponse, resultResponse] = await Promise.all([
+                fetch("data/regions.json"),
+                fetch("data/stations.json"),
+                fetch("data/results.json")
+            ]);
+            if (!regionResponse.ok || !stationResponse.ok || !resultResponse.ok) {
+                throw new Error("Không thể tải một hoặc nhiều tệp dữ liệu JSON.");
             }
-            renderStationOptions();
-        });
 
-        stationSearch.addEventListener("input", renderStationOptions);
-        document.querySelector(".dropdown-menu[aria-labelledby='stationDropdownButton']").addEventListener("click", event => {
-            event.stopPropagation();
-        });
-        stationDropdownButton.addEventListener("shown.bs.dropdown", () => stationSearch.focus());
-        applyFiltersButton.addEventListener("click", renderResults);
-        document.querySelector(".card-body form").addEventListener("submit", event => {
-            event.preventDefault();
+            [regions, stations, results] = await Promise.all([
+                regionResponse.json(),
+                stationResponse.json(),
+                resultResponse.json()
+            ]);
+
+            populateRegions();
+            dateFilter.max = getLocalDateString();
+            applyQueryParameters();
+
+            regionFilter.addEventListener("change", () => {
+                const selectedStation = stations.find(station => station.id === stationFilter.value);
+                if (selectedStation && regionFilter.value && selectedStation.regionId !== regionFilter.value) {
+                    stationFilter.value = "";
+                    stationDropdownLabel.textContent = "Tất cả các đài";
+                }
+                stationSearch.value = "";
+                renderStationOptions();
+            });
+
+            stationSearch.addEventListener("input", renderStationOptions);
+            document.querySelector(".dropdown-menu[aria-labelledby='stationDropdownButton']").addEventListener("click", event => {
+                event.stopPropagation();
+            });
+            stationDropdownButton.addEventListener("shown.bs.dropdown", () => stationSearch.focus());
+
+            searchForm.addEventListener("submit", event => {
+                ticketNumber.value = ticketNumber.value.replace(/\D/g, "").slice(0, 6);
+            });
+
             renderResults();
-        });
-
-        renderResults();
+        } catch (error) {
+            console.error("Lỗi tải dữ liệu xổ số:", error);
+            resultsSummary.textContent = "Không thể tải dữ liệu xổ số.";
+            resultsContainer.append(makeElement("div", "alert alert-danger mb-0", "Đã xảy ra lỗi khi tải dữ liệu. Vui lòng kiểm tra các tệp JSON trong thư mục data."));
+        }
     }
 
     initialize();
